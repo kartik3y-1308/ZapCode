@@ -24,6 +24,7 @@ export interface CodeEditorState {
   setEditor: (editor: monaco.editor.IStandaloneCodeEditor) => void;
   setFontSize: (fontSize: number) => void;
   getCode: () => string;
+  runCode: () => Promise<void>;
 }
 
 const getInitialState = () => {
