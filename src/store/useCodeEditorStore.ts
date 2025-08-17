@@ -1,7 +1,30 @@
-import { CodeEditorState } from "./../types/index";
 import { LANGUAGE_CONFIG } from "@/app/_constants";
 import { create } from "zustand";
 import { Monaco } from "@monaco-editor/react";
+import * as monaco from "monaco-editor";
+
+interface ExecutionResult {
+  code: string;
+  output: string;
+  error: string | null;
+}
+
+export interface CodeEditorState {
+  language: string;
+  fontSize: number;
+  theme: string;
+  output: string;
+  isRunning: boolean;
+  error: string | null;
+  editor: monaco.editor.IStandaloneCodeEditor | null;
+  executionResult: ExecutionResult | null;
+  
+  setLanguage: (language: string) => void;
+  setTheme: (theme: string) => void;
+  setEditor: (editor: monaco.editor.IStandaloneCodeEditor) => void;
+  setFontSize: (fontSize: number) => void;
+  getCode: () => string;
+}
 
 const getInitialState = () => {
   // if we're on the server, return default values
@@ -38,7 +61,7 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
 
     getCode: () => get().editor?.getValue() || "",
 
-    setEditor: (editor: Monaco) => {
+    setEditor: (editor: monaco.editor.IStandaloneCodeEditor) => {
       const savedCode = localStorage.getItem(`editor-code-${get().language}`);
       if (savedCode) editor.setValue(savedCode);
 
